@@ -13,4 +13,5 @@ if (typeof post.url !== "string" || !/^https:\/\/x\.com\/[^/]+\/status\/\d+$/.te
 
 mkdirSync(outDir, { recursive: true });
 copyFileSync(join(here, "POST.json"), join(outDir, "POST.json"));
-console.log(`entered post ${post.url}`);
+const id = post.url.split("/status/")[1];
+console.log(`entered post ${id}: ${post.url}`);
